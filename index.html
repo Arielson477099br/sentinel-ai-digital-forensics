@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="SENTINEL AI — plataforma de triagem e investigação forense digital.">
+  <title>SENTINEL AI — Digital Forensics</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="SENTINEL AI início">
+      <span class="brand-mark">S</span><span>SENTINEL <small>AI / DIGITAL FORENSICS</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">Visão geral</a>
+      <a href="#workspace" id="nav-workspace">Workspace</a>
+      <button class="btn btn-quiet" id="open-auth">Acessar</button>
+      <button class="btn btn-quiet hidden" id="logout">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">DIGITAL FORENSICS / INCIDENT RESPONSE</p>
+        <h1>Transforme registros digitais em <span>evidências investigáveis.</span></h1>
+        <p class="lead">Uma plataforma de triagem forense para correlacionar eventos, identificar comportamentos anômalos e organizar evidências em uma cronologia auditável.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="hero-demo">Explorar caso simulado</button>
+          <button class="btn btn-secondary" id="hero-login">Entrar na plataforma</button>
+        </div>
+        <p class="disclaimer">Ambiente de demonstração local. Não substitui ferramentas de aquisição forense nem controles de segurança de produção.</p>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-head"><span class="live-dot"></span> INCIDENTE / MADRUGADA <span class="muted">SIMULAÇÃO</span></div>
+        <div class="hero-stat"><strong>03:14:22</strong><span>Pico de atividade observado</span></div>
+        <div class="signal-row"><span>Autenticações falhas</span><b class="risk-high">ALTO</b></div>
+        <div class="signal-row"><span>Operações em arquivos</span><b class="risk-critical">CRÍTICO</b></div>
+        <div class="signal-row"><span>Hosts envolvidos</span><b>04</b></div>
+        <div class="mini-chart" aria-label="Atividade simulada por horário">
+          <i style="height:22%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:42%"></i><i style="height:36%"></i><i style="height:88%"></i><i style="height:65%"></i><i style="height:28%"></i><i style="height:18%"></i><i style="height:12%"></i>
+        </div>
+        <div class="chart-labels"><span>00h</span><span>02h</span><span>04h</span><span>06h</span></div>
+      </div>
+    </section>
+
+    <section class="capabilities">
+      <article><strong>01</strong><h3>Ingestão estruturada</h3><p>Importação de logs, CSV, JSON e texto com normalização dos campos.</p></article>
+      <article><strong>02</strong><h3>Correlação temporal</h3><p>Ordenação cronológica, janelas de atividade e correlação de entidades.</p></article>
+      <article><strong>03</strong><h3>Risco explicável</h3><p>Regras transparentes, evidências vinculadas e pontuação rastreável.</p></article>
+      <article><strong>04</strong><h3>Relatório técnico</h3><p>Resumo executivo, achados, cronologia e exportação para PDF.</p></article>
+    </section>
+
+    <section class="auth-section hidden" id="auth-section" aria-labelledby="auth-title">
+      <div class="section-heading"><p class="eyebrow">ACESSO CONTROLADO</p><h2 id="auth-title">Acessar o workspace</h2></div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-auth-tab="login">Entrar</button><button class="tab" data-auth-tab="register">Criar conta</button></div>
+        <form id="login-form" class="auth-form">
+          <label>E-mail ou nome de usuário<input name="identity" autocomplete="username" required></label>
+          <label>Senha<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+          <button class="btn btn-primary full">Entrar</button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+         <label>Nome de usuário
+  <input
+    name="username"
+    required
+    minlength="3"
+    maxlength="24"
+    autocomplete="username"
+  >
+</label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Senha<input name="password" type="password" autocomplete="new-password" required minlength="10"></label>
+          <small class="muted">Use ao menos 10 caracteres, incluindo letras e números.</small>
+          <button class="btn btn-primary full">Criar conta local</button>
+        </form>
+        <div class="google-area">
+          <div class="separator">ou</div>
+          <div id="google-button"></div>
+          <button class="btn btn-secondary full" id="google-sim">Simular acesso Google (somente demonstração)</button>
+          <small class="muted">O modo simulado não autentica uma identidade Google real.</small>
+        </div>
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="workspace hidden" id="workspace" aria-label="Workspace forense">
+      <div class="workspace-title">
+        <div><p class="eyebrow">AMBIENTE DE INVESTIGAÇÃO</p><h2>Central de análise</h2><p class="muted" id="analyst-label">Analista não identificado</p></div>
+        <div class="actions"><button class="btn btn-secondary" id="load-demo">Carregar Caso Simulado</button><button class="btn btn-primary" id="reanalyze">Reanalisar evidências</button></div>
+      </div>
+
+      <div class="notice"><strong>Nota de integridade:</strong> os dados importados são analisados localmente. Preserve os originais em mídia somente leitura e registre hashes obtidos na aquisição independente.</div>
+
+      <div class="metric-grid" id="metrics">
+        <article class="metric"><span>Eventos analisados</span><strong id="metric-events">0</strong><small>Registros normalizados</small></article>
+        <article class="metric"><span>Ameaças identificadas</span><strong id="metric-threats">0</strong><small>Achados correlacionados</small></article>
+        <article class="metric"><span>Entidades suspeitas</span><strong id="metric-entities">0</strong><small>Usuários / IPs</small></article>
+        <article class="metric"><span>Arquivos afetados</span><strong id="metric-files">0</strong><small>Exclusões / alterações</small></article>
+        <article class="metric metric-score"><span>Score geral de risco</span><strong id="metric-score">0<span>/100</span></strong><small id="metric-level">INFORMATIVO</small></article>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="card ingest-card">
+          <div class="card-heading"><div><p class="eyebrow">EVIDÊNCIAS</p><h3>Ingestão de registros</h3></div><span class="tag" id="db-status">Banco local</span></div>
+          <label class="dropzone" id="dropzone" for="file-input">
+            <span class="drop-icon">＋</span><strong>Arraste arquivos ou clique para selecionar</strong><small>Formatos aceitos: .log, .csv, .json, .txt</small>
+            <input id="file-input" type="file" accept=".log,.csv,.json,.txt,application/json,text/plain,text/csv" multiple>
+          </label>
+          <label class="field-label" for="raw-input">Colar registros brutos</label>
+          <textarea id="raw-input" rows="5" placeholder="2026-11-27T02:14:00Z user=admin ip=10.0.0.8 event=login status=failed"></textarea>
+          <div class="actions"><button class="btn btn-secondary" id="parse-paste">Analisar texto colado</button><button class="btn btn-quiet" id="clear-paste">Limpar</button></div>
+          <p class="form-message" id="ingest-message" role="status"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h3>Severidade dos achados</h3></div></div>
+          <div id="risk-bars" class="risk-bars"><p class="empty">Nenhuma análise disponível.</p></div>
+          <div class="card-foot" id="peak-hour">Pico de atividade: —</div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-heading"><div><p class="eyebrow">TRIAGEM</p><h3>Possíveis ameaças</h3></div><span class="muted" id="threat-count">0 achados</span></div>
+        <div id="threat-list" class="threat-list"><div class="empty">Carregue um caso ou importe registros para iniciar.</div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading"><div><p class="eyebrow">LINHA DO TEMPO</p><h3>Eventos correlacionados</h3></div>
+          <div class="filters"><input id="event-search" placeholder="Buscar usuário, IP, host ou evento" aria-label="Buscar eventos"><select id="severity-filter" aria-label="Filtrar severidade"><option value="TODOS">Todas as severidades</option><option>CRÍTICO</option><option>ALTO</option><option>MÉDIO</option><option>BAIXO</option><option>INFORMATIVO</option></select></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Data / hora</th><th>Severidade</th><th>Evento</th><th>Ator</th><th>Origem</th><th>Alvo</th></tr></thead><tbody id="event-table"><tr><td colspan="6" class="empty">Nenhum evento carregado.</td></tr></tbody></table></div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">CASOS</p><h3>Histórico de investigações</h3></div></div>
+          <div id="history-list" class="history-list"><p class="empty">Nenhuma investigação salva.</p></div>
+        </section>
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">CONTROLES</p><h3>Dados e exportação</h3></div></div>
+          <p class="muted" id="storage-count">Registros locais: —</p>
+          <div class="actions vertical-actions">
+            <button class="btn btn-primary" id="export-pdf">Exportar relatório PDF</button>
+            <button class="btn btn-secondary" id="export-backup">Exportar backup JSON</button>
+            <label class="btn btn-secondary file-button">Importar backup JSON<input type="file" id="backup-input" accept=".json,application/json"></label>
+            <button class="btn btn-danger" id="clear-data">Limpar dados locais</button>
+          </div>
+        </section>
+      </section>
+      <footer class="workspace-footer">SENTINEL AI / DIGITAL FORENSICS <span id="case-id">Nenhum caso ativo</span></footer>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

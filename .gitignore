@@ -1,0 +1,15 @@
+
+# Configurações privadas
+.env
+.env.*
+!.env.example
+
+# Backups e bancos locais
+sentinel-backup*.json
+*-backup*.json
+*.sqlite
+*.db
+
+# Arquivos temporários do Windows
+Thumbs.db
+.DS_Store
